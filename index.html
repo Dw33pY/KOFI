@@ -437,6 +437,13 @@
 
   /* ========== RESPONSIVE ========== */
   @media (max-width: 360px) { .hero__word { font-size: 2.8rem; } .nav__toggle span.nav-text { display: none; } }
+
+  /* Hide nav when menu is open */
+  body.menu-is-open .nav {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
 </style>
 </head>
 <body>
@@ -821,6 +828,7 @@
         document.body.style.right = '0';
         document.body.style.width = '100%';
         document.body.classList.add('no-scroll');
+        document.body.classList.add('menu-is-open');  /* ← ADD THIS */
         menuOverlay.classList.add('is-open');
         navToggle.setAttribute('aria-expanded', 'true');
       }
@@ -830,6 +838,13 @@
         menuIsOpen = false;
         menuOverlay.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('no-scroll');
+        document.body.classList.remove('menu-is-open');  /* ← ADD THIS */
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
         
         // Restore scroll position FIRST
         document.body.style.position = '';
