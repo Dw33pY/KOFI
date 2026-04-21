@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOFI · the taste of stillness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --bg-warm: #FAF5EF;
+    --bg-warm-alt: #F4EBE0;
+    --warm-dark: #3D2E26;
+    --warm-darkest: #2A1F19;
+    --accent-clay: #C25A3C;
+    --accent-soft: #D4846A;
+    --wa-green: #25D366;
+    --text-primary: #3D2E26;
+    --text-soft: #6B5A50;
+    --text-muted: #8B6F5E;
+    --white-glass: rgba(255,250,245,0.75);
+    --card-bg: #FFFFFF;
+    --font-sans: 'DM Sans', sans-serif;
+    --font-serif: 'Playfair Display', Georgia, serif;
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --radius-pill: 100px;
+    --space-sm: 1.5rem;
+    --space-md: 3rem;
+    --space-lg: 5rem;
+    --space-xl: 6rem;
+    --space-2xl: 8rem;
+    --ease-smooth: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: var(--font-sans);
+    background: var(--bg-warm);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.no-scroll { overflow: hidden; position: fixed; width: 100%; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; cursor: pointer; border: none; background: none; }
+  .container { width: 100%; max-width: 1200px; margin: 0 auto; }
+
+  /* ========== PRELOADER ========== */
+  #preloader {
+    position: fixed; inset: 0; z-index: 99999;
+    background: var(--warm-darkest);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 1.5rem;
+  }
+  .pre__halo, .pre__halo--2 {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%; border: 1px solid rgba(194,90,60,0.15);
+    animation: preHalo 4s ease-in-out infinite;
+  }
+  .pre__halo { width: 300px; height: 300px; }
+  .pre__halo--2 { width: 200px; height: 200px; animation-delay: 1s; border-style: dashed; }
+  @keyframes preHalo { 0%,100% { transform: translate(-50%,-50%) scale(1); opacity: 0.3; } 50% { transform: translate(-50%,-50%) scale(1.1); opacity: 0.6; } }
+  .pre__steam { position: absolute; top: 40%; opacity: 0; display: flex; gap: 8px; transition: all 1s ease; }
+  .pre__steam span { width: 2px; height: 20px; background: rgba(212,132,106,0.4); border-radius: 2px; animation: steam 1.5s ease-in-out infinite; }
+  .pre__steam span:nth-child(2) { animation-delay: 0.3s; height: 25px; }
+  .pre__steam span:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes steam { 0%,100% { transform: scaleY(1) translateY(0); opacity: 0.4; } 50% { transform: scaleY(1.5) translateY(-8px); opacity: 0.8; } }
+  .pre__brand { display: flex; align-items: baseline; gap: 2px; position: relative; z-index: 1; }
+  .pre__k-wrap { position: relative; }
+  .pre__k { font-family: var(--font-serif); font-size: 4rem; font-weight: 900; color: var(--bg-warm); opacity: 0; transform: translateY(20px); display: block; }
+  .pre__k-shadow { position: absolute; top: 0; left: 0; font-family: var(--font-serif); font-size: 4rem; font-weight: 900; color: var(--accent-clay); opacity: 0; }
+  .pre__ofi { font-family: var(--font-serif); font-size: 4rem; font-weight: 900; color: var(--bg-warm); opacity: 0; transform: translateX(-15px); letter-spacing: -0.02em; }
+  .pre__dot { font-family: var(--font-serif); font-size: 4rem; font-weight: 900; color: var(--accent-clay); opacity: 0; transform: scale(0); display: inline-block; }
+  .pre__tagline-row { display: flex; align-items: center; gap: 1rem; }
+  .pre__line { width: 0; height: 1px; background: var(--accent-soft); }
+  .pre__tagline { font-family: var(--font-serif); font-style: italic; font-size: 0.9rem; color: var(--bg-warm); opacity: 0; letter-spacing: 0.1em; }
+  .pre__origin { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; justify-content: center; font-size: 0.7rem; color: var(--bg-warm); opacity: 0; letter-spacing: 0.15em; text-transform: uppercase; }
+  .pre__origin-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--accent-clay); }
+  .pre__craft { display: flex; align-items: center; gap: 1rem; opacity: 0; }
+  .pre__craft-label { font-size: 0.65rem; color: var(--bg-warm); opacity: 0.3; text-transform: uppercase; letter-spacing: 0.3em; }
+  .pre__craft-link { color: var(--accent-soft); font-size: 0.75rem; font-weight: 600; border-bottom: 1px solid var(--accent-clay); padding-bottom: 1px; transition: color 0.3s; }
+  .pre__craft-link:hover { color: var(--bg-warm); }
+  .pre__progress-wrap { width: 120px; height: 2px; background: rgba(255,250,245,0.1); border-radius: 2px; overflow: hidden; }
+  .pre__progress-bar { display: block; width: 0%; height: 100%; background: var(--accent-clay); border-radius: 2px; transition: width 0.1s; }
+  .pre__word { font-size: 0.7rem; color: var(--bg-warm); opacity: 0; text-transform: uppercase; letter-spacing: 0.3em; }
+
+  /* ========== NAVIGATION ========== */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9000;
+    padding: 1.2rem 1.5rem; display: flex; justify-content: space-between; align-items: center;
+    transition: background 0.4s, padding 0.4s, backdrop-filter 0.4s;
+  }
+  .nav.scrolled {
+    background: rgba(250,245,239,0.9); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); padding: 0.8rem 1.5rem;
+    box-shadow: 0 1px 0 rgba(139,111,94,0.1);
+  }
+  .nav__logo { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 900; display: flex; align-items: baseline; gap: 1px; z-index: 1; }
+  .nav__logo span:first-child { color: var(--accent-clay); }
+  .nav__dot { color: var(--accent-clay); }
+  .nav__toggle { display: flex; align-items: center; gap: 8px; z-index: 1; color: var(--text-primary); font-size: 0.8rem; }
+  .nav.scrolled .nav__toggle { color: var(--text-primary); }
+  .nav__bars { display: flex; flex-direction: column; gap: 5px; }
+  .nav__bar { width: 22px; height: 2px; background: currentColor; border-radius: 2px; transition: transform 0.4s var(--ease-smooth), opacity 0.3s; }
+  .nav__toggle[aria-expanded="true"] .nav__bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav__toggle[aria-expanded="true"] .nav__bar:nth-child(2) { opacity: 0; }
+  .nav__toggle[aria-expanded="true"] .nav__bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  /* ========== MENU OVERLAY ========== */
+  .menu-overlay { position: fixed; inset: 0; z-index: 8999; pointer-events: none; opacity: 0; transition: opacity 0.5s; }
+  .menu-overlay.is-open { pointer-events: all; opacity: 1; }
+  .menu-overlay__bg { position: absolute; inset: 0; background: var(--bg-warm); transform: translateY(-100%); transition: transform 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+  .menu-overlay.is-open .menu-overlay__bg { transform: translateY(0); }
+  .menu-overlay__content { position: relative; z-index: 1; height: 100%; display: flex; flex-direction: column; padding: 2rem 1.5rem; }
+  .menu-overlay__header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 3rem; }
+  .menu-overlay__brand { font-family: var(--font-serif); font-size: 2rem; font-weight: 900; }
+  .menu-overlay__close { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; color: var(--text-soft); }
+  .menu-overlay__close i { font-size: 1.2rem; }
+  .menu-overlay__list { list-style: none; flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; }
+  .menu-item a {
+    display: flex; align-items: center; gap: 1rem;
+    font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700;
+    transform: translateY(30px); opacity: 0; transition: transform 0.5s var(--ease-smooth), opacity 0.5s, color 0.3s;
+  }
+  .menu-overlay.is-open .menu-item a { transform: translateY(0); opacity: 1; }
+  .menu-overlay.is-open .menu-item:nth-child(1) a { transition-delay: 0.2s; }
+  .menu-overlay.is-open .menu-item:nth-child(2) a { transition-delay: 0.25s; }
+  .menu-overlay.is-open .menu-item:nth-child(3) a { transition-delay: 0.3s; }
+  .menu-overlay.is-open .menu-item:nth-child(4) a { transition-delay: 0.35s; }
+  .menu-overlay.is-open .menu-item:nth-child(5) a { transition-delay: 0.4s; }
+  .menu-overlay.is-open .menu-item:nth-child(6) a { transition-delay: 0.45s; }
+  .menu-item a:hover { color: var(--accent-clay); }
+  .menu-index { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 400; color: var(--text-muted); min-width: 24px; }
+  .menu-overlay__order {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    padding-top: 2rem; border-top: 1px solid rgba(139,111,94,0.15);
+    transform: translateY(20px); opacity: 0; transition: transform 0.5s 0.5s, opacity 0.5s 0.5s;
+  }
+  .menu-overlay.is-open .menu-overlay__order { transform: translateY(0); opacity: 1; }
+  .menu-wa-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--wa-green); color: #0d1d11; font-weight: 600; padding: 0.9rem 1.6rem; border-radius: var(--radius-pill); transition: transform 0.3s, box-shadow 0.3s; }
+  .menu-wa-btn:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+  .menu-overlay__sig { font-size: 0.7rem; color: var(--text-muted); }
+  .menu-overlay__sig a { color: var(--accent-clay); border-bottom: 1px solid var(--accent-clay); }
+
+  /* ========== HERO ========== */
+  .hero { position: relative; min-height: 100vh; overflow: hidden; display: flex; align-items: center; }
+  .hero__bg { position: absolute; inset: 0; }
+  .hero__bg-img { position: absolute; inset: -20px; background-image: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=1600&q=80&auto=format&fit=crop'); background-size: cover; background-position: center; }
+  .hero__bg-overlay { position: absolute; inset: 0; background: linear-gradient(135deg, rgba(42,31,25,0.92) 0%, rgba(61,46,38,0.85) 50%, rgba(42,31,25,0.9) 100%); }
+  .hero__bg-grain { position: absolute; inset: 0; opacity: 0.03; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E"); }
+  .hero__bg-letter { position: absolute; top: 50%; right: -5%; transform: translateY(-50%); font-family: var(--font-serif); font-size: clamp(20rem, 50vw, 40rem); font-weight: 900; color: rgba(255,250,245,0.02); pointer-events: none; line-height: 1; }
+  .hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 3rem; padding: 8rem 1.5rem 4rem; max-width: 1200px; margin: 0 auto; width: 100%; }
+  @media (min-width: 1024px) { .hero__content { flex-direction: row; align-items: center; padding: 8rem 2.5rem; gap: 4rem; } }
+  .hero__text { flex: 1; color: var(--bg-warm); }
+  .hero__eyebrow { display: flex; align-items: center; gap: 0.8rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.3em; color: var(--accent-soft); margin-bottom: 1.5rem; opacity: 0; transform: translateY(15px); transition: opacity 0.8s ease 0.1s, transform 0.8s var(--ease-smooth) 0.1s; }
+  .hero__eyebrow-line { width: 30px; height: 1px; background: var(--accent-clay); }
+  .hero__title { margin-bottom: 1.5rem; }
+  .hero__word { display: block; overflow: hidden; margin-bottom: 0.1em; }
+  .hero__word-inner { display: block; font-family: var(--font-serif); font-size: clamp(3rem, 9vw, 5.5rem); font-weight: 700; line-height: 1; transform: translateY(110%); }
+  .hero__word--3 .hero__word-inner, .hero__word--4 .hero__word-inner { color: var(--accent-soft); }
+  .hero__desc { font-size: clamp(0.95rem, 2.5vw, 1.15rem); line-height: 1.7; opacity: 0; max-width: 460px; margin-bottom: 2rem; opacity: 0; transform: translateY(20px); transition: opacity 0.85s ease, transform 0.85s var(--ease-smooth); }
+  .hero__stats { display: flex; gap: 2rem; margin-bottom: 2rem; opacity: 0; transform: translateY(20px); transition: opacity 0.85s ease, transform 0.85s var(--ease-smooth); }
+  @media (max-width: 480px) { .hero__stats { flex-direction: column; gap: 1rem; } }
+  .stat { display: flex; flex-direction: column; }
+  .stat__num { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; transition: opacity 0.2s; }
+  .stat__label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; margin-top: 2px; }
+  .stat__stars { display: flex; gap: 2px; font-size: 0.6rem; color: var(--accent-soft); margin-top: 4px; }
+  .hero__actions { display: flex; align-items: center; gap: 2rem; opacity: 0; transform: translateY(20px); transition: opacity 0.85s ease, transform 0.85s var(--ease-smooth); }
+  .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent-clay); color: white; padding: 1rem 2rem; border-radius: var(--radius-pill); font-weight: 600; font-size: 0.95rem; transition: transform 0.3s var(--ease-back), box-shadow 0.3s, background 0.3s; }
+  .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 32px rgba(194,90,60,0.4); background: var(--accent-soft); }
+  .scroll-hint { display: flex; align-items: center; gap: 8px; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.4; animation: scrollBounce 2s ease-in-out infinite; }
+  @keyframes scrollBounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+  .hero__cards { flex-shrink: 0; display: flex; flex-direction: column; gap: 1rem; opacity: 0; transform: translateX(40px); transition: opacity 1s ease, transform 1s var(--ease-smooth); }
+  @media (max-width: 1023px) { .hero__cards { flex-direction: row; flex-wrap: wrap; } }
+  .glass-card { background: var(--white-glass); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.3); border-radius: var(--radius-md); padding: 1rem 1.2rem; color: var(--warm-dark); transition: transform 0.4s var(--ease-smooth); }
+  .glass-card:hover { transform: translateY(-4px); }
+  .glass-card--offset-r { transform: translateX(20px); }
+  .glass-card--offset-r:hover { transform: translateX(20px) translateY(-4px); }
+  .glass-card--offset-l { transform: translateX(-10px); }
+  .glass-card--offset-l:hover { transform: translateX(-10px) translateY(-4px); }
+  .glass-card--offset-c { transform: translateX(30px); }
+  .glass-card--offset-c:hover { transform: translateX(30px) translateY(-4px); }
+  .pour-card { display: flex; align-items: center; gap: 1rem; }
+  .pour-card__icon { font-size: 1.5rem; color: var(--accent-clay); }
+  .pour-card__label { display: block; font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.15em; opacity: 0.5; }
+  .pour-card__name { display: block; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
+  .pour-card__notes { display: block; font-size: 0.75rem; color: var(--text-muted); font-style: italic; }
+  .status-card__row { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: 500; }
+  .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--wa-green); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .status-card__time { display: block; font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+  .special-card { display: flex; flex-direction: column; gap: 4px; }
+  .special-card__badge { font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.2em; color: var(--accent-clay); font-weight: 600; }
+  .special-card__name { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
+  .special-card__price { font-size: 0.75rem; color: var(--text-muted); font-style: italic; }
+
+  /* ========== SECTION UTILITIES ========== */
+  .section-eyebrow { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.45em; color: var(--accent-clay); display: block; margin-bottom: 0.6rem; }
+  .section-title { font-family: var(--font-serif); line-height: 1.05; margin-bottom: 0.5rem; }
+  .section-title__lg { display: block; font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 700; }
+  .section-title__italic { display: block; font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 400; font-style: italic; color: var(--text-muted); margin-top: 0.3rem; }
+
+  /* ========== STORY ========== */
+  .story { padding: var(--space-2xl) 1.2rem; }
+  @media (min-width: 768px) { .story { padding: var(--space-2xl) 2.5rem; } }
+  .story__grid { display: flex; flex-direction: column; gap: 3rem; }
+  @media (min-width: 1024px) { .story__grid { flex-direction: row; align-items: center; gap: 5rem; } }
+  .story__visual { position: relative; flex: 1; }
+  .story__img-wrap { border-radius: 45% 15% 40% 20% / 25% 35% 35% 25%; overflow: hidden; position: relative; }
+  .story__img { width: 100%; height: clamp(320px, 55vw, 540px); object-fit: cover; display: block; }
+  .story__img-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 55%, rgba(61,46,38,0.3) 100%); }
+  .story__float-note { position: absolute; top: 20px; left: -10px; background: var(--white-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.5); border-radius: var(--radius-md); padding: 0.7rem 1rem; font-size: 0.78rem; color: var(--text-soft); max-width: 160px; }
+  @media (max-width: 480px) { .story__float-note { display: none; } }
+  .story__badge { position: absolute; bottom: -16px; right: 12px; background: var(--accent-clay); color: white; padding: 0.8rem 1.6rem; border-radius: var(--radius-sm); transform: rotate(-3deg); box-shadow: 0 8px 24px rgba(194,90,60,0.3); }
+  .story__badge-year { font-size: 0.58rem; text-transform: uppercase; letter-spacing: 0.4em; display: block; }
+  .story__badge-number { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; line-height: 1; display: block; }
+  .story__text { flex: 1; }
+  .story__lead { font-size: clamp(1rem, 3vw, 1.2rem); line-height: 1.8; color: var(--text-soft); margin: 1.5rem 0; }
+  .story__pull-quote { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(139,111,94,0.15); }
+  .pull-quote__text { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.2rem, 3.5vw, 1.6rem); line-height: 1.5; color: var(--warm-dark); }
+  .pull-quote__attr { margin-top: 0.8rem; font-size: 0.8rem; opacity: 0.5; display: flex; align-items: center; gap: 0.6rem; }
+  .pull-quote__attr::before { content: ''; display: block; width: 20px; height: 1px; background: var(--accent-clay); }
+
+  /* ========== FREQUENCY ========== */
+  .frequency { padding: var(--space-xl) 0; }
+  .frequency__header { padding: 0 1.2rem; margin-bottom: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
+  @media (min-width: 768px) { .frequency__header { padding: 0 2.5rem; flex-direction: row; justify-content: space-between; align-items: flex-end; } }
+  .frequency__title { font-family: var(--font-serif); font-size: clamp(2.5rem, 7vw, 4rem); font-weight: 700; line-height: 1; }
+  .frequency__hint { display: flex; align-items: center; gap: 6px; font-size: 0.75rem; color: var(--text-soft); }
+  .frequency__hint i { animation: swipe 2s ease-in-out infinite; }
+  @keyframes swipe { 0%,100% { transform: translateX(0); opacity: 0.5; } 50% { transform: translateX(7px); opacity: 1; } }
+  .freq-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: none; cursor: grab; padding: 1rem 0 2rem; user-select: none; }
+  .freq-scroll::-webkit-scrollbar { display: none; }
+  .freq-scroll.is-dragging { cursor: grabbing; }
+  .freq-track { display: inline-flex; gap: 1.2rem; padding: 0 1.2rem; }
+  @media (min-width: 768px) { .freq-track { gap: 1.5rem; padding: 0 2.5rem; } }
+  .freq-card { width: clamp(230px, 72vw, 300px); background: var(--card-bg); border-radius: var(--radius-lg) var(--radius-sm) var(--radius-lg) var(--radius-sm); flex-shrink: 0; transition: transform 0.35s var(--ease-smooth), box-shadow 0.35s; overflow: hidden; }
+  .freq-card:hover { transform: translateY(-10px); box-shadow: 0 24px 40px -12px rgba(0,0,0,0.14); }
+  .freq-card__img { width: 100%; height: 130px; object-fit: cover; display: block; }
+  .freq-card__body { padding: 1.3rem 1.2rem; }
+  .freq-card__num { font-family: var(--font-serif); font-size: 2rem; font-weight: 300; color: var(--accent-clay); line-height: 1; display: block; }
+  .freq-card__name { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 600; margin: 0.5rem 0 0.25rem; line-height: 1.1; }
+  .freq-card__origin { font-size: 0.78rem; color: var(--text-muted); margin-bottom: 0.8rem; }
+  .freq-card__price { display: inline-block; font-weight: 600; font-size: 0.9rem; background: var(--warm-dark); color: var(--bg-warm); padding: 3px 12px; border-radius: var(--radius-pill); margin-bottom: 0.7rem; }
+  .freq-card__tags { display: flex; flex-wrap: wrap; gap: 5px; }
+  .freq-card__tag { font-size: 0.65rem; padding: 0.25rem 0.7rem; background: rgba(139,111,94,0.1); border-radius: var(--radius-pill); color: var(--text-soft); }
+  .freq-card--order { background: linear-gradient(135deg, var(--warm-dark) 0%, var(--warm-darkest) 100%); color: white; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; min-height: 340px; padding: 2rem; gap: 1rem; }
+  .freq-card--order i { font-size: 2.5rem; color: var(--wa-green); }
+  .freq-card--order h3 { font-family: var(--font-serif); font-size: 1.5rem; margin: 0; }
+  .freq-card--order p { opacity: 0.6; font-size: 0.85rem; margin: 0; }
+  .freq-card--order .wa-btn-inline { display: inline-flex; align-items: center; gap: 8px; background: var(--wa-green); color: #0d1d11; font-weight: 600; font-size: 0.85rem; padding: 0.7rem 1.4rem; border-radius: var(--radius-pill); transition: transform 0.3s, box-shadow 0.3s; }
+  .freq-card--order .wa-btn-inline:hover { transform: scale(1.04); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+  .freq-progress { padding: 0 1.2rem; margin-top: 0.5rem; }
+  @media (min-width: 768px) { .freq-progress { padding: 0 2.5rem; } }
+  .freq-progress__bar { height: 2px; background: rgba(139,111,94,0.1); border-radius: 2px; max-width: 240px; }
+  .freq-progress__fill { display: block; width: 0%; height: 100%; background: linear-gradient(90deg, var(--accent-clay), var(--accent-soft)); border-radius: 2px; transition: width 0.1s; }
+
+  /* ========== RITUAL — SIMPLIFIED ========== */
+  .ritual { position: relative; background: var(--bg-warm); margin: 0; padding: 0; overflow: hidden; }
+  .ritual__sticky {
+    height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; padding: 2rem 1.2rem; position: relative;
+  }
+  @media (min-width: 768px) { .ritual__sticky { padding: 2rem 2.5rem; } }
+  .ritual__bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1400&q=70&auto=format&fit=crop'); background-size: cover; background-position: center; filter: brightness(0.3); transform: scale(1.05); }
+  .ritual__inner { position: relative; z-index: 1; width: 100%; max-width: 1200px; color: white; display: flex; flex-direction: column; gap: 2.5rem; }
+  @media (min-width: 1024px) { .ritual__inner { flex-direction: row; align-items: center; gap: 6rem; } }
+  .ritual__text { flex: 1; }
+  .ritual__eyebrow { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.45em; color: var(--accent-soft); display: block; margin-bottom: 0.4rem; }
+  .ritual__headline { font-family: var(--font-serif); margin-bottom: 2rem; }
+  .ritual__word { display: block; font-size: clamp(2.8rem, 9vw, 5rem); font-weight: 700; line-height: 1; }
+  .ritual__word--2 { margin-left: 1.5rem; opacity: 0.7; }
+  .ritual__word--3 { margin-left: 3rem; color: var(--accent-soft); }
+  .ritual-step { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1rem; opacity: 0.35; transform: translateX(-8px); transition: opacity 0.55s, transform 0.55s, text-shadow 0.3s; }
+  .ritual-step.is-active { opacity: 1; transform: translateX(0); text-shadow: 0 0 20px rgba(194,90,60,0.5); }
+  .ritual-step__num { font-family: var(--font-serif); font-size: 1.8rem; color: var(--accent-soft); min-width: 50px; line-height: 1; font-weight: 600; }
+  .ritual-step__name { font-size: 1.2rem; font-weight: 600; margin-bottom: 4px; }
+  .ritual-step__desc { font-size: 0.9rem; opacity: 0.8; }
+  .ritual__visual { flex-shrink: 0; position: relative; width: clamp(220px, 50vw, 380px); height: clamp(220px, 50vw, 380px); margin: 0 auto; }
+  .ritual__circle { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); border-radius: 50%; transition: all 0.3s; }
+  .ritual__circle--1 { width: 90%; height: 90%; border: 2px solid rgba(212,132,106,0.4); }
+  .ritual__circle--2 { width: 65%; height: 65%; border: 2px dashed rgba(212,132,106,0.6); }
+  .ritual__circle--3 { width: 38%; height: 38%; border: 3px solid rgba(194,90,60,0.8); }
+  .ritual__circle-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); font-family: var(--font-serif); font-size: clamp(1.4rem, 4vw, 2.5rem); font-weight: 900; color: rgba(255,255,255,0.15); }
+
+  /* ========== VIBE ========== */
+  .vibe { position: relative; z-index: 2; background: var(--bg-warm); padding: var(--space-xl) 1.2rem; margin: 0; }
+  @media (min-width: 768px) { .vibe { padding: var(--space-xl) var(--space-md); } }
+  .vibe__header { margin-bottom: 3rem; display: flex; flex-direction: column; gap: 1rem; }
+  @media (min-width: 768px) { .vibe__header { flex-direction: row; align-items: flex-end; justify-content: space-between; } }
+  .vibe__grid { display: grid; grid-template-columns: 1fr; gap: 1.2rem; }
+  @media (min-width: 580px) { .vibe__grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .vibe__grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1200px) { .vibe__grid { grid-template-rows: auto auto; } .vibe-card:first-child { grid-row: 1 / 3; } }
+  .vibe-card { border-radius: var(--radius-lg); overflow: hidden; position: relative; min-height: 200px; transition: transform 0.35s var(--ease-smooth); opacity: 0; transform: translateY(30px); }
+  .vibe-card.visible { opacity: 1; transform: translateY(0); }
+  .vibe-card:hover { transform: translateY(-6px); }
+  .vibe-card__img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.5s var(--ease-smooth); filter: brightness(0.65); }
+  .vibe-card:hover .vibe-card__img { transform: scale(1.05); }
+  .vibe-card__body { position: relative; z-index: 1; padding: 1.8rem; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; color: white; }
+  .vibe-card__icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .vibe-card__title { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; margin-bottom: 0.3rem; }
+  .vibe-card__desc { font-size: 0.85rem; opacity: 0.75; }
+  .vibe__quote { grid-column: 1 / -1; background: var(--warm-dark); border-radius: var(--radius-lg); padding: 2.5rem; color: var(--bg-warm); display: flex; flex-direction: column; gap: 1rem; opacity: 0; transform: translateY(30px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+  .vibe__quote.visible { opacity: 1; transform: translateY(0); }
+  @media (min-width: 768px) { .vibe__quote { flex-direction: row; align-items: center; justify-content: space-between; } }
+  .vibe__quote-text { font-family: var(--font-serif); font-style: italic; font-size: clamp(1.3rem, 3.5vw, 1.9rem); line-height: 1.45; max-width: 700px; }
+  .vibe__quote-credit { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.35em; opacity: 0.4; }
+  .vibe__quote-credit a { color: var(--accent-soft); border-bottom: 1px solid var(--accent-clay); }
+
+  /* ========== GALLERY ========== */
+  .gallery { padding: 0 0 var(--space-2xl); }
+  .gallery__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; padding: 0 1.2rem; }
+  @media (min-width: 768px) { .gallery__grid { padding: 0 2.5rem; gap: 1.5rem; } }
+  .gallery__item { border-radius: var(--radius-lg); overflow: hidden; opacity: 0; transform: translateY(30px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+  .gallery__item.visible { opacity: 1; transform: translateY(0); }
+  .gallery__item:nth-child(2) { margin-top: 2rem; }
+  .gallery__item:nth-child(3) { margin-top: -1rem; }
+  .gallery__img { width: 100%; height: clamp(180px, 35vw, 400px); object-fit: cover; display: block; transition: transform 0.6s var(--ease-smooth), filter 0.6s; filter: saturate(0.85); }
+  .gallery__item:hover .gallery__img { transform: scale(1.06); filter: saturate(1.1); }
+
+  /* ========== ORDER ========== */
+  .order { padding: var(--space-2xl) 1.2rem; background: linear-gradient(135deg, var(--warm-dark) 0%, var(--warm-darkest) 100%); color: var(--bg-warm); position: relative; overflow: hidden; }
+  @media (min-width: 768px) { .order { padding: var(--space-2xl) 2.5rem; } }
+  .order::before { content: ''; position: absolute; right: -10%; top: 50%; transform: translateY(-50%); width: 60vw; height: 60vw; max-width: 700px; border-radius: 50%; border: 1px solid rgba(212,132,106,0.08); pointer-events: none; }
+  .order__inner { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+  @media (min-width: 1024px) { .order__inner { flex-direction: row; align-items: center; gap: 6rem; } }
+  .order__text { flex: 1; }
+  .order__eyebrow { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.45em; color: var(--accent-soft); display: block; margin-bottom: 0.5rem; }
+  .order__title { font-family: var(--font-serif); font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 700; line-height: 1; margin-bottom: 1.2rem; }
+  .order__title span { color: var(--accent-soft); font-style: italic; }
+  .order__desc { font-size: clamp(0.95rem, 2.5vw, 1.1rem); opacity: 0.7; line-height: 1.75; max-width: 480px; margin-bottom: 2rem; }
+  .order__steps { display: flex; flex-direction: column; gap: 0.8rem; margin-bottom: 2.5rem; }
+  .order-step { display: flex; align-items: center; gap: 1rem; }
+  .order-step__num { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(212,132,106,0.4); display: flex; align-items: center; justify-content: center; font-family: var(--font-serif); font-size: 0.9rem; color: var(--accent-soft); }
+  .order-step__label { font-size: 0.9rem; opacity: 0.75; }
+  .order__wa-btn { display: inline-flex; align-items: center; gap: 12px; background: var(--wa-green); color: #0d1d11; font-weight: 700; font-size: 1rem; padding: 1rem 2rem; border-radius: var(--radius-pill); transition: transform 0.3s var(--ease-back), box-shadow 0.3s; box-shadow: 0 6px 24px rgba(37,211,102,0.25); }
+  .order__wa-btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 14px 36px rgba(37,211,102,0.4); }
+  .order__wa-btn i { font-size: 1.4rem; }
+  .order__wa-text strong { display: block; font-size: 1rem; }
+  .order__wa-text small { font-size: 0.75rem; opacity: 0.7; }
+  .order__visual { flex-shrink: 0; }
+  .order__menu-preview { background: rgba(255,250,245,0.05); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-xl); padding: 1.8rem; max-width: 340px; }
+  .order__menu-title { font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; opacity: 0.5; margin-bottom: 1.2rem; border-bottom: 1px solid rgba(255,255,255,0.06); padding-bottom: 0.8rem; }
+  .order__menu-row { display: flex; justify-content: space-between; align-items: baseline; padding: 0.6rem 0; border-bottom: 1px solid rgba(255,255,255,0.04); font-size: 0.9rem; }
+  .order__menu-row:last-child { border-bottom: none; }
+  .order__menu-item { opacity: 0.8; }
+  .order__menu-price { font-family: var(--font-serif); color: var(--accent-soft); }
+  .order__menu-note { margin-top: 1.2rem; font-size: 0.72rem; opacity: 0.35; text-align: center; font-style: italic; }
+
+  /* ========== STILLNESS ========== */
+  .stillness { padding: var(--space-2xl) 1.2rem; background: linear-gradient(to bottom, var(--bg-warm) 0%, #E8DBD0 100%); }
+  @media (min-width: 768px) { .stillness { padding: var(--space-2xl) 2.5rem; } }
+  .stillness__grid { display: flex; flex-direction: column; gap: 3rem; max-width: 1500px; margin: 0 auto; }
+  @media (min-width: 1024px) { .stillness__grid { flex-direction: row; gap: 6rem; } }
+  .stillness__info { flex: 1; }
+  .stillness__title { font-family: var(--font-serif); font-size: clamp(2.8rem, 9vw, 5rem); font-weight: 700; line-height: 1; margin-bottom: 2rem; }
+  .stillness__title span { color: var(--accent-clay); font-style: italic; display: block; margin-left: 1rem; }
+  address { font-style: normal; font-size: 1.05rem; line-height: 1.75; color: var(--text-soft); margin-bottom: 2rem; }
+  address .addr-note { font-size: 0.82rem; opacity: 0.55; margin-top: 4px; }
+  .hours-glass { background: rgba(255,255,255,0.55); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.45); border-radius: var(--radius-lg); padding: 1.4rem; max-width: 280px; margin-bottom: 2rem; }
+  .hours-row { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: 1px solid rgba(139,111,94,0.08); font-size: 0.9rem; }
+  .hours-row:last-of-type { border-bottom: none; }
+  .hours-note { margin-top: 0.8rem; font-size: 0.78rem; font-style: italic; opacity: 0.5; }
+  .stillness__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+  .btn-directions { display: inline-flex; align-items: center; gap: 8px; background: var(--warm-dark); color: var(--bg-warm); padding: 0.9rem 1.6rem; border-radius: var(--radius-pill); font-size: 0.88rem; font-weight: 500; transition: background 0.3s, box-shadow 0.3s, color 0.3s; }
+  .btn-directions:hover { background: transparent; box-shadow: inset 0 0 0 2px var(--warm-dark); color: var(--warm-dark); }
+  .btn-wa { display: inline-flex; align-items: center; gap: 10px; background: var(--wa-green); color: #0d1d11; font-weight: 600; font-size: 0.88rem; padding: 0.9rem 1.6rem; border-radius: var(--radius-pill); transition: transform 0.3s, box-shadow 0.3s; }
+  .btn-wa:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(37,211,102,0.35); }
+  .btn-wa strong { display: block; }
+  .btn-wa small { font-size: 0.7rem; opacity: 0.7; }
+  .stillness__map { flex: 1; display: flex; align-items: center; justify-content: center; }
+  .map-container { position: relative; width: 100%; max-width: 460px; border-radius: var(--radius-xl); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+  .map-img { width: 100%; height: clamp(280px, 50vw, 400px); object-fit: cover; display: block; filter: sepia(0.3) saturate(0.8); }
+  .map-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(to top, rgba(61,46,38,0.85), transparent); padding: 2rem 1.5rem 1.5rem; color: white; }
+  .map-overlay__pin { width: 50px; height: 50px; background: var(--accent-clay); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; margin: 0 auto 0.8rem; animation: pinFloat 3.5s ease-in-out infinite; box-shadow: 0 6px 20px rgba(194,90,60,0.35); }
+  @keyframes pinFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+  .map-overlay__name { font-family: var(--font-serif); font-size: 1.2rem; font-weight: 600; text-align: center; display: block; }
+  .map-overlay__addr { font-size: 0.78rem; opacity: 0.65; text-align: center; display: block; margin-top: 2px; }
+
+  /* ========== FOOTER ========== */
+  .footer { background: var(--warm-darkest); color: var(--bg-warm); padding: 3rem 1.2rem max(2rem, env(safe-area-inset-bottom)); }
+  @media (min-width: 768px) { .footer { padding: 4rem 2.5rem 3rem; } }
+  .footer__top { display: flex; flex-direction: column; gap: 2rem; padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 1px solid rgba(244,237,228,0.06); }
+  @media (min-width: 768px) { .footer__top { flex-direction: row; justify-content: space-between; align-items: flex-start; } }
+  .footer__brand { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 900; display: flex; align-items: baseline; gap: 2px; margin-bottom: 0.5rem; }
+  .footer__brand-dot { color: var(--accent-clay); }
+  .footer__tagline { font-family: var(--font-serif); font-style: italic; opacity: 0.4; font-size: 0.95rem; }
+  .footer__nav { display: flex; gap: 3rem; flex-wrap: wrap; }
+  .footer__col-title { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.4em; opacity: 0.4; display: block; margin-bottom: 1rem; }
+  .footer__link { display: block; color: var(--bg-warm); font-size: 0.88rem; opacity: 0.6; margin-bottom: 0.6rem; transition: opacity 0.2s, padding-left 0.2s; }
+  .footer__link:hover { opacity: 1; padding-left: 4px; }
+  .footer__socials { display: flex; gap: 0.8rem; margin-top: 0.5rem; }
+  .footer__social { width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(244,237,228,0.12); display: flex; align-items: center; justify-content: center; color: var(--bg-warm); font-size: 0.9rem; opacity: 0.5; transition: opacity 0.2s, background 0.2s; }
+  .footer__social:hover { opacity: 1; background: rgba(244,237,228,0.08); }
+  .footer__bottom { display: flex; flex-direction: column; gap: 1rem; align-items: flex-start; }
+  @media (min-width: 768px) { .footer__bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+  .footer__copy { font-size: 0.72rem; opacity: 0.3; text-transform: uppercase; letter-spacing: 0.3em; }
+  .footer__sig { display: flex; align-items: center; gap: 0.8rem; }
+  .sig-label { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.4em; opacity: 0.35; }
+  .sig-sep { width: 16px; height: 1px; background: var(--accent-clay); opacity: 0.4; }
+  .sig-link { display: flex; align-items: center; gap: 5px; color: var(--bg-warm); font-weight: 600; font-size: 0.8rem; border-bottom: 1px solid var(--accent-clay); padding-bottom: 1px; transition: color 0.3s; }
+  .sig-link:hover { color: var(--accent-soft); }
+  .back-to-top { display: flex; align-items: center; gap: 8px; color: var(--bg-warm); font-size: 0.8rem; opacity: 0.5; transition: opacity 0.3s, gap 0.3s; }
+  .back-to-top:hover { opacity: 1; gap: 12px; }
+  .back-to-top__circle { width: 34px; height: 34px; border-radius: 50%; background: rgba(194,90,60,0.15); display: flex; align-items: center; justify-content: center; }
+
+  /* ========== FLOATING WHATSAPP ========== */
+  .float-wa { position: fixed; bottom: max(18px, calc(env(safe-area-inset-bottom) + 14px)); right: clamp(16px, 5vw, 28px); width: 56px; height: 56px; background: var(--wa-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.6rem; z-index: 8000; box-shadow: 0 6px 24px rgba(37,211,102,0.4); transition: transform 0.35s var(--ease-back), box-shadow 0.35s; }
+  .float-wa:hover { transform: scale(1.15) translateY(-3px); box-shadow: 0 14px 36px rgba(37,211,102,0.5); }
+  .float-wa::after { content: ''; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--wa-green); animation: waRipple 2.5s ease-out infinite; }
+  @keyframes waRipple { 0% { opacity: 0.7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.6); } }
+
+  /* ========== SCROLL REVEAL ========== */
+  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+  .reveal-right { opacity: 0; transform: translateX(40px); transition: opacity 0.75s var(--ease-smooth), transform 0.75s var(--ease-smooth); }
+  .reveal.visible, .reveal-left.visible, .reveal-right.visible { opacity: 1; transform: translate(0); }
+  .d1 { transition-delay: 0.1s; }
+  .d2 { transition-delay: 0.2s; }
+  .d3 { transition-delay: 0.3s; }
+  .d4 { transition-delay: 0.4s; }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 360px) { .hero__word { font-size: 2.8rem; } .nav__toggle span.nav-text { display: none; } }
+</style>
+</head>
+<body>
+  <!-- PRELOADER -->
+  <div id="preloader">
+    <div class="pre__halo"></div>
+    <div class="pre__halo pre__halo--2"></div>
+    <div class="pre__steam" id="preSteam"><span></span><span></span><span></span></div>
+    <div class="pre__brand">
+      <div class="pre__k-wrap"><span class="pre__k" id="preK">K</span><span class="pre__k-shadow" id="preKshadow">K</span></div>
+      <span class="pre__ofi" id="preOfi">OFI</span>
+      <span class="pre__dot" id="preDot">.</span>
+    </div>
+    <div class="pre__tagline-row">
+      <div class="pre__line" id="preLineL"></div>
+      <p class="pre__tagline" id="preTagline">the taste of stillness</p>
+      <div class="pre__line" id="preLineR"></div>
+    </div>
+    <div class="pre__origin" id="preOrigin">
+      <span class="pre__origin-dot"></span><span class="pre__origin-text">est. 2016 · arts district</span>
+      <span class="pre__origin-dot"></span><span class="pre__origin-text">single origins · slow pours</span>
+    </div>
+    <div class="pre__craft" id="preCraft">
+      <span class="pre__craft-label">chaos tempered by craft</span>
+      <a href="https://dw33py.netlify.app" target="_blank" class="pre__craft-link">Dw33pY <i class="fas fa-bolt"></i></a>
+    </div>
+    <div class="pre__progress-wrap"><span class="pre__progress-bar" id="preBar"></span></div>
+    <p class="pre__word" id="preWord">settling into stillness</p>
+  </div>
+
+  <!-- NAVIGATION -->
+  <nav class="nav" id="mainNav">
+    <a href="#" class="nav__logo" id="navLogo"><span>K</span><span>OFI</span><span class="nav__dot">.</span></a>
+    <button class="nav__toggle" id="navToggle" aria-label="Open navigation menu" aria-expanded="false">
+      <span class="nav-text">menu</span>
+      <div class="nav__bars"><span class="nav__bar"></span><span class="nav__bar"></span><span class="nav__bar"></span></div>
+    </button>
+  </nav>
+
+  <!-- MENU OVERLAY -->
+  <div class="menu-overlay" id="menuOverlay">
+    <div class="menu-overlay__bg"></div>
+    <div class="menu-overlay__content">
+      <div class="menu-overlay__header">
+        <span class="menu-overlay__brand">KOFI.</span>
+        <button class="menu-overlay__close" id="menuClose"><span>close</span><i class="fas fa-xmark"></i></button>
+      </div>
+      <ul class="menu-overlay__list">
+        <li class="menu-item"><a href="#story" data-menu-link><span class="menu-index">01</span> our story</a></li>
+        <li class="menu-item"><a href="#frequency" data-menu-link><span class="menu-index">02</span> frequency</a></li>
+        <li class="menu-item"><a href="#ritual" data-menu-link><span class="menu-index">03</span> the ritual</a></li>
+        <li class="menu-item"><a href="#vibe" data-menu-link><span class="menu-index">04</span> experience</a></li>
+        <li class="menu-item"><a href="#order" data-menu-link><span class="menu-index">05</span> order now</a></li>
+        <li class="menu-item"><a href="#stillness" data-menu-link><span class="menu-index">06</span> find us</a></li>
+      </ul>
+      <div class="menu-overlay__order">
+        <a href="https://wa.me/1234567890" class="menu-wa-btn" target="_blank" data-menu-link><i class="fab fa-whatsapp"></i>order via whatsapp</a>
+        <p class="menu-overlay__sig">engineered by <a href="https://dw33py.netlify.app" target="_blank">Dw33pY</a></p>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="hero">
+      <div class="hero__bg">
+        <div class="hero__bg-img"></div>
+        <div class="hero__bg-overlay"></div>
+        <div class="hero__bg-grain"></div>
+        <div class="hero__bg-letter">K</div>
+      </div>
+      <div class="hero__content">
+        <div class="hero__text">
+          <div class="hero__eyebrow"><span class="hero__eyebrow-line"></span><span>not a cafe · a frequency</span></div>
+          <h1 class="hero__title">
+            <span class="hero__word hero__word--1"><span class="hero__word-inner">coffee</span></span>
+            <span class="hero__word hero__word--2"><span class="hero__word-inner">that</span></span>
+            <span class="hero__word hero__word--3"><span class="hero__word-inner">bends</span></span>
+            <span class="hero__word hero__word--4"><span class="hero__word-inner">time.</span></span>
+          </h1>
+          <p class="hero__desc">Where silence has texture and every pour is a small rebellion against the ordinary.</p>
+          <div class="hero__stats">
+            <div class="stat"><span class="stat__num" id="statOrigins">23</span><span class="stat__label">single origins</span></div>
+            <div class="stat"><span class="stat__num">4.9</span><span class="stat__label">ritual rating</span><div class="stat__stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div></div>
+            <div class="stat"><span class="stat__num">8yr</span><span class="stat__label">of stillness</span></div>
+          </div>
+          <div class="hero__actions">
+            <a href="#order" class="btn-primary">order now <i class="fas fa-arrow-right"></i></a>
+            <div class="scroll-hint"><span>scroll</span><i class="fas fa-arrow-down"></i></div>
+          </div>
+        </div>
+        <div class="hero__cards" id="heroCards">
+          <div class="glass-card glass-card--offset-r">
+            <div class="pour-card">
+              <div class="pour-card__icon"><i class="fas fa-mug-hot"></i></div>
+              <div><span class="pour-card__label">today's pour</span><span class="pour-card__name">Burundi Gisha</span><span class="pour-card__notes">honey · bergamot · jasmine</span></div>
+            </div>
+          </div>
+          <div class="glass-card glass-card--offset-l">
+            <div class="status-card__row"><span class="status-dot"></span><span>open now</span></div>
+            <span class="status-card__time">until 9 pm</span>
+          </div>
+          <div class="glass-card glass-card--offset-c">
+            <div class="special-card">
+              <span class="special-card__badge">daily special</span>
+              <span class="special-card__name">Lavender Cortado</span>
+              <span class="special-card__price">limited · ask your barista</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STORY -->
+    <section class="story" id="story">
+      <div class="container">
+        <div class="story__grid">
+          <div class="story__visual reveal-left">
+            <div class="story__img-wrap">
+              <img src="https://images.unsplash.com/photo-1509785307050-d4066910ec1e?w=900&q=80&auto=format&fit=crop" alt="KOFI barista" class="story__img" loading="lazy">
+              <div class="story__img-vignette"></div>
+            </div>
+            <div class="story__float-note">☕ every bean is sourced directly from the farmer.</div>
+            <div class="story__badge"><span class="story__badge-year">est.</span><span class="story__badge-number">2016</span></div>
+          </div>
+          <div class="story__text">
+            <span class="section-eyebrow reveal">our philosophy</span>
+            <h2 class="section-title reveal d1"><span class="section-title__lg">this is not</span><span class="section-title__lg">a cafe.</span><span class="section-title__italic">it's a recalibration.</span></h2>
+            <p class="story__lead reveal d2">We don't serve coffee to jolt you awake. We serve it to pull you into the present — where edges soften, time stretches, and conversation finds its natural rhythm.</p>
+            <p class="story__lead reveal d3">Every bean is sourced in a direct relationship with farmers. Every cup is weighed, timed, and tasted before it reaches you.</p>
+            <div class="story__pull-quote reveal d4">
+              <p class="pull-quote__text">"The best espresso isn't the one you drink. It's the one you remember tomorrow morning."</p>
+              <p class="pull-quote__attr">our regulars</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREQUENCY -->
+    <section class="frequency" id="frequency">
+      <div class="frequency__header">
+        <div class="reveal"><span class="section-eyebrow">choose your wavelength</span><h2 class="frequency__title">frequency index</h2></div>
+        <div class="frequency__hint reveal d2"><i class="fas fa-arrows-left-right"></i><span>drag to explore</span></div>
+      </div>
+      <div class="freq-scroll" id="freqScroll">
+        <div class="freq-track">
+          <div class="freq-card"><img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&q=75&auto=format&fit=crop" alt="Golden Hour" class="freq-card__img" loading="lazy"><div class="freq-card__body"><span class="freq-card__num">01</span><h3 class="freq-card__name">golden hour</h3><p class="freq-card__origin">Ethiopia · Yirgacheffe</p><span class="freq-card__price">Ksh 350</span><div class="freq-card__tags"><span class="freq-card__tag">honey</span><span class="freq-card__tag">bergamot</span><span class="freq-card__tag">jasmine</span></div></div></div>
+          <div class="freq-card"><img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=75&auto=format&fit=crop" alt="Deep Terra" class="freq-card__img" loading="lazy"><div class="freq-card__body"><span class="freq-card__num">02</span><h3 class="freq-card__name">deep terra</h3><p class="freq-card__origin">Sumatra · Mandheling</p><span class="freq-card__price">Ksh 380</span><div class="freq-card__tags"><span class="freq-card__tag">dark chocolate</span><span class="freq-card__tag">cedar</span></div></div></div>
+          <div class="freq-card"><img src="https://images.unsplash.com/photo-1497515114629-f71d768fd07c?w=600&q=75&auto=format&fit=crop" alt="Static Bloom" class="freq-card__img" loading="lazy"><div class="freq-card__body"><span class="freq-card__num">03</span><h3 class="freq-card__name">static bloom</h3><p class="freq-card__origin">Kenya · Nyeri</p><span class="freq-card__price">Ksh 400</span><div class="freq-card__tags"><span class="freq-card__tag">blackcurrant</span><span class="freq-card__tag">wine</span></div></div></div>
+          <div class="freq-card"><img src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=600&q=75&auto=format&fit=crop" alt="Velvet Quiet" class="freq-card__img" loading="lazy"><div class="freq-card__body"><span class="freq-card__num">04</span><h3 class="freq-card__name">velvet quiet</h3><p class="freq-card__origin">Colombia · Huila</p><span class="freq-card__price">Ksh 360</span><div class="freq-card__tags"><span class="freq-card__tag">caramel</span><span class="freq-card__tag">smooth</span></div></div></div>
+          <div class="freq-card freq-card--order"><i class="fab fa-whatsapp"></i><h3>order now</h3><p>skip the queue · send us your pick</p><a href="https://wa.me/1234567890" target="_blank" class="wa-btn-inline"><i class="fab fa-whatsapp"></i>order on WhatsApp</a></div>
+        </div>
+      </div>
+      <div class="freq-progress"><div class="freq-progress__bar"><span class="freq-progress__fill" id="freqProgressFill"></span></div></div>
+    </section>
+
+    <!-- RITUAL — SIMPLIFIED STRUCTURE -->
+    <section class="ritual" id="ritual">
+      <div class="ritual__sticky" id="ritualSticky">
+        <div class="ritual__bg"></div>
+        <div class="ritual__inner">
+          <div class="ritual__text">
+            <span class="ritual__eyebrow">the ritual</span>
+            <h2 class="ritual__headline"><span class="ritual__word">pour</span><span class="ritual__word ritual__word--2">with</span><span class="ritual__word ritual__word--3">intention</span></h2>
+            <div>
+              <div class="ritual-step" id="rstep1"><span class="ritual-step__num">01</span><div><p class="ritual-step__name">weigh · 18g</p><p class="ritual-step__desc">precision is the first act of care</p></div></div>
+              <div class="ritual-step" id="rstep2"><span class="ritual-step__num">02</span><div><p class="ritual-step__name">bloom · 30s</p><p class="ritual-step__desc">thirty seconds of intentional silence</p></div></div>
+              <div class="ritual-step" id="rstep3"><span class="ritual-step__num">03</span><div><p class="ritual-step__name">pour · spiral</p><p class="ritual-step__desc">circular motion · patience as practice</p></div></div>
+              <div class="ritual-step" id="rstep4"><span class="ritual-step__num">04</span><div><p class="ritual-step__name">rest · 4 min</p><p class="ritual-step__desc">the final act: doing nothing, perfectly</p></div></div>
+            </div>
+          </div>
+          <div class="ritual__visual">
+            <div class="ritual__circle ritual__circle--1" id="rc1"></div>
+            <div class="ritual__circle ritual__circle--2" id="rc2"></div>
+            <div class="ritual__circle ritual__circle--3" id="rc3"></div>
+            <div class="ritual__circle-center">KOFI</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIBE -->
+    <section class="vibe" id="vibe">
+      <div class="container">
+        <div class="vibe__header">
+          <div><span class="section-eyebrow reveal">why people come back</span><h2 class="section-title reveal d1"><span class="section-title__lg">the</span><span class="section-title__italic">experience</span></h2></div>
+        </div>
+        <div class="vibe__grid">
+          <div class="vibe-card reveal d1"><div class="vibe-card__img" style="background-image:url('https://images.unsplash.com/photo-1619983081563-430f63602796?w=800&q=70&auto=format&fit=crop')"></div><div class="vibe-card__body"><div class="vibe-card__icon"><i class="fas fa-record-vinyl"></i></div><h3 class="vibe-card__title">vinyl only</h3><p class="vibe-card__desc">curated rotation · analog warmth</p></div></div>
+          <div class="vibe-card reveal d2"><div class="vibe-card__img" style="background-image:url('https://images.unsplash.com/photo-1521017432531-fbd92d768814?w=800&q=70&auto=format&fit=crop')"></div><div class="vibe-card__body"><div class="vibe-card__icon"><i class="fas fa-wifi"></i></div><h3 class="vibe-card__title">no wifi</h3><p class="vibe-card__desc">just conversation and the hum of now</p></div></div>
+          <div class="vibe-card reveal d3"><div class="vibe-card__img" style="background-image:url('https://images.unsplash.com/photo-1549490349-8643362247b5?w=800&q=70&auto=format&fit=crop')"></div><div class="vibe-card__body"><div class="vibe-card__icon"><i class="fas fa-palette"></i></div><h3 class="vibe-card__title">rotating art</h3><p class="vibe-card__desc">local artists · monthly disruption</p></div></div>
+          <div class="vibe-card reveal d2"><div class="vibe-card__img" style="background-image:url('https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=800&q=70&auto=format&fit=crop')"></div><div class="vibe-card__body"><div class="vibe-card__icon"><i class="fas fa-flask"></i></div><h3 class="vibe-card__title">pour-over bar</h3><p class="vibe-card__desc">watch your cup come to life</p></div></div>
+          <div class="vibe-card reveal d3"><div class="vibe-card__img" style="background-image:url('https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=70&auto=format&fit=crop')"></div><div class="vibe-card__body"><div class="vibe-card__icon"><i class="fas fa-book-open"></i></div><h3 class="vibe-card__title">quiet corners</h3><p class="vibe-card__desc">reading nooks · no laptops before noon</p></div></div>
+          <div class="vibe__quote reveal">
+            <p class="vibe__quote-text">"designed to feel like a second skin — never noticed, always felt."</p>
+            <span class="vibe__quote-credit">architectural direction by <a href="https://dw33py.netlify.app" target="_blank">Dw33pY</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="gallery">
+      <div class="gallery__grid">
+        <div class="gallery__item reveal"><img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=700&q=75&auto=format&fit=crop" alt="KOFI interior" class="gallery__img" loading="lazy"></div>
+        <div class="gallery__item reveal d2"><img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=700&q=75&auto=format&fit=crop" alt="Barista hands" class="gallery__img" loading="lazy"></div>
+        <div class="gallery__item reveal d3"><img src="https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?w=700&q=75&auto=format&fit=crop" alt="Pour-over coffee" class="gallery__img" loading="lazy"></div>
+      </div>
+    </section>
+
+    <!-- ORDER -->
+    <section class="order" id="order">
+      <div class="order__inner">
+        <div class="order__text">
+          <span class="order__eyebrow reveal">order ahead · skip the wait</span>
+          <h2 class="order__title reveal d1">your order,<br><span>your way.</span></h2>
+          <p class="order__desc reveal d2">Text us on WhatsApp before you arrive. Your cup will be brewing the moment you walk through the door.</p>
+          <div class="order__steps reveal d2">
+            <div class="order-step"><span class="order-step__num">1</span><span class="order-step__label">tap the button below & say hi</span></div>
+            <div class="order-step"><span class="order-step__num">2</span><span class="order-step__label">tell us your pick from the frequency index</span></div>
+            <div class="order-step"><span class="order-step__num">3</span><span class="order-step__label">add any notes — milk, sweetener, size</span></div>
+            <div class="order-step"><span class="order-step__num">4</span><span class="order-step__label">arrive & your cup is waiting</span></div>
+          </div>
+          <a href="https://wa.me/1234567890" class="order__wa-btn reveal d3" target="_blank"><i class="fab fa-whatsapp"></i><div class="order__wa-text"><strong>order on WhatsApp</strong><small>we reply within minutes</small></div></a>
+        </div>
+        <div class="order__visual reveal-right d1">
+          <div class="order__menu-preview">
+            <p class="order__menu-title">frequency index · quick picks</p>
+            <div class="order__menu-row"><span class="order__menu-item">golden hour · Ethiopia</span><span class="order__menu-price">350</span></div>
+            <div class="order__menu-row"><span class="order__menu-item">deep terra · Sumatra</span><span class="order__menu-price">380</span></div>
+            <div class="order__menu-row"><span class="order__menu-item">static bloom · Kenya</span><span class="order__menu-price">400</span></div>
+            <div class="order__menu-row"><span class="order__menu-item">velvet quiet · Colombia</span><span class="order__menu-price">360</span></div>
+            <p class="order__menu-note">prices in KES · menu rotates seasonally</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STILLNESS -->
+    <section class="stillness" id="stillness">
+      <div class="stillness__grid">
+        <div class="stillness__info">
+          <span class="section-eyebrow reveal">find us</span>
+          <h2 class="stillness__title reveal d1">where<span>stillness</span>lives</h2>
+          <address class="reveal d2">221B Kofi Lane<br>Arts District · Warehouse 7<br><span class="addr-note">look for the warm light · free parking after 6pm</span></address>
+          <div class="hours-glass reveal d2">
+            <div class="hours-row"><span>mon – fri</span><span>7 am — 7 pm</span></div>
+            <div class="hours-row"><span>sat – sun</span><span>8 am — 9 pm</span></div>
+            <p class="hours-note">no reservations · just arrive</p>
+          </div>
+          <div class="stillness__actions reveal d3">
+            <a href="#" class="btn-directions"><i class="far fa-map"></i>get directions</a>
+            <a href="https://wa.me/1234567890" class="btn-wa" target="_blank"><i class="fab fa-whatsapp"></i><div><strong>text us</strong><small>we reply in stillness</small></div></a>
+          </div>
+        </div>
+        <div class="stillness__map reveal-right d2">
+          <div class="map-container">
+            <img src="https://images.unsplash.com/photo-1567521464027-f127ff144326?w=800&q=75&auto=format&fit=crop" alt="KOFI location" class="map-img" loading="lazy">
+            <div class="map-overlay">
+              <div class="map-overlay__pin"><i class="fas fa-location-dot"></i></div>
+              <span class="map-overlay__name">KOFI · Arts District</span>
+              <span class="map-overlay__addr">221B Kofi Lane, Warehouse 7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div><div class="footer__brand"><span>K</span><span>OFI</span><span class="footer__brand-dot">.</span></div><p class="footer__tagline">the taste of stillness</p></div>
+        <nav class="footer__nav">
+          <div><span class="footer__col-title">explore</span><a href="#story" class="footer__link">our story</a><a href="#frequency" class="footer__link">frequency</a><a href="#ritual" class="footer__link">the ritual</a><a href="#vibe" class="footer__link">experience</a></div>
+          <div><span class="footer__col-title">visit</span><a href="#stillness" class="footer__link">find us</a><a href="#order" class="footer__link">order ahead</a><a href="https://wa.me/1234567890" class="footer__link" target="_blank">whatsapp</a></div>
+        </nav>
+        <div><span class="footer__col-title">follow</span><div class="footer__socials"><a href="#" class="footer__social"><i class="fab fa-instagram"></i></a><a href="#" class="footer__social"><i class="fab fa-tiktok"></i></a><a href="https://wa.me/1234567890" class="footer__social" target="_blank"><i class="fab fa-whatsapp"></i></a></div></div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2024 KOFI · arts district</span>
+        <div class="footer__sig"><span class="sig-label">chaos tempered by craft</span><span class="sig-sep"></span><a href="https://dw33py.netlify.app" target="_blank" class="sig-link">engineered by Dw33pY <i class="fas fa-bolt"></i></a></div>
+        <button class="back-to-top" id="backToTop">return to surface<div class="back-to-top__circle"><i class="fas fa-arrow-up"></i></div></button>
+      </div>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/1234567890" class="float-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+
+  <script>
+    (function () {
+      'use strict';
+      function $id(id) { return document.getElementById(id); }
+      function $all(sel) { return document.querySelectorAll(sel); }
+
+      /* ==================== PRELOADER ==================== */
+      const preloader = $id('preloader'), preBar = $id('preBar'), preK = $id('preK'), preKshadow = $id('preKshadow');
+      const preOfi = $id('preOfi'), preDot = $id('preDot'), preLineL = $id('preLineL'), preLineR = $id('preLineR');
+      const preTagline = $id('preTagline'), preOrigin = $id('preOrigin'), preCraft = $id('preCraft');
+      const preSteam = $id('preSteam'), preWord = $id('preWord');
+
+      let barPct = 0;
+      const barTimer = setInterval(() => { 
+        barPct = Math.min(barPct + (Math.random() * 4 + 0.5), 92); 
+        preBar.style.width = barPct + '%'; 
+      }, 90);
+
+      function runPreloaderAnim() {
+        preK.style.transition = 'opacity 0.8s ease, transform 0.9s cubic-bezier(0.16,1,0.3,1)';
+        preK.style.opacity = '1'; preK.style.transform = 'translateY(0)';
+        setTimeout(() => { preKshadow.style.transition = 'opacity 0.7s ease'; preKshadow.style.opacity = '0.2'; }, 350);
+        setTimeout(() => { preOfi.style.transition = 'opacity 0.8s ease, transform 0.8s cubic-bezier(0.16,1,0.3,1)'; preOfi.style.opacity = '1'; preOfi.style.transform = 'translateX(0)'; }, 500);
+        setTimeout(() => { preDot.style.transition = 'opacity 0.4s, transform 0.5s cubic-bezier(0.34,1.56,0.64,1)'; preDot.style.opacity = '1'; preDot.style.transform = 'scale(1)'; }, 750);
+        setTimeout(() => { 
+          preLineL.style.transition = 'width 0.9s cubic-bezier(0.16,1,0.3,1)'; 
+          preLineR.style.transition = 'width 0.9s cubic-bezier(0.16,1,0.3,1)'; 
+          preLineL.style.width = '80px'; preLineR.style.width = '80px'; 
+          preTagline.style.transition = 'opacity 0.7s ease'; preTagline.style.opacity = '1'; 
+        }, 850);
+        setTimeout(() => { preOrigin.style.transition = 'opacity 0.6s ease'; preOrigin.style.opacity = '1'; }, 1200);
+        setTimeout(() => { preCraft.style.transition = 'opacity 0.6s ease'; preCraft.style.opacity = '1'; }, 1450);
+        setTimeout(() => { preSteam.style.transition = 'opacity 0.8s ease'; preSteam.style.opacity = '1'; preSteam.style.top = '10%'; }, 1600);
+        setTimeout(() => { preWord.style.transition = 'opacity 0.5s ease'; preWord.style.opacity = '1'; }, 1800);
+        setTimeout(() => { 
+          clearInterval(barTimer); 
+          preBar.style.width = '100%'; 
+          preBar.style.transition = 'width 0.4s ease'; 
+          setTimeout(dismissPreloader, 550); 
+        }, 5000);
+      }
+
+      function dismissPreloader() {
+        preloader.style.transition = 'opacity 1s ease'; 
+        preloader.style.opacity = '0';
+        setTimeout(() => { preloader.style.display = 'none'; runHeroEntrance(); }, 1000);
+      }
+
+      function runHeroEntrance() {
+        $all('.hero__word-inner').forEach((el, i) => { 
+          el.style.transition = 'transform 1s cubic-bezier(0.16,1,0.3,1) ' + (i * 0.11 + 0.05) + 's'; 
+          el.style.transform = 'translateY(0)'; 
+        });
+        [document.querySelector('.hero__eyebrow'), document.querySelector('.hero__desc'), document.querySelector('.hero__stats'), document.querySelector('.hero__actions')].forEach((el, i) => { 
+          if (!el) return; 
+          setTimeout(() => { 
+            el.style.transition = 'opacity 0.85s ease, transform 0.85s cubic-bezier(0.16,1,0.3,1)'; 
+            el.style.opacity = '1'; 
+            el.style.transform = 'translateY(0)'; 
+          }, 400 + i * 150); 
+        });
+        const heroCards = $id('heroCards'); 
+        if (heroCards) setTimeout(() => { 
+          heroCards.style.transition = 'opacity 1s ease, transform 1s cubic-bezier(0.16,1,0.3,1)'; 
+          heroCards.style.opacity = '1'; 
+          heroCards.style.transform = 'translateX(0)'; 
+        }, 700);
+      }
+
+      runPreloaderAnim();
+
+      /* ==================== NAVIGATION ==================== */
+      const mainNav = $id('mainNav'), navLogo = $id('navLogo');
+      window.addEventListener('scroll', () => mainNav.classList.toggle('scrolled', window.scrollY > 60), { passive: true });
+      navLogo.addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+      /* ==================== MOBILE MENU — COMPLETELY REWRITTEN ==================== */
+      const navToggle = $id('navToggle');
+      const menuOverlay = $id('menuOverlay');
+      const menuClose = $id('menuClose');
+      let scrollPosY = 0;
+      let menuIsOpen = false;
+
+      function openMenu() {
+        if (menuIsOpen) return;
+        menuIsOpen = true;
+        scrollPosY = window.pageYOffset || document.documentElement.scrollTop;
+        document.body.style.position = 'fixed';
+        document.body.style.top = '-' + scrollPosY + 'px';
+        document.body.style.left = '0';
+        document.body.style.right = '0';
+        document.body.style.width = '100%';
+        document.body.classList.add('no-scroll');
+        menuOverlay.classList.add('is-open');
+        navToggle.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMenu() {
+        if (!menuIsOpen) return;
+        menuIsOpen = false;
+        menuOverlay.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        
+        // Restore scroll position FIRST
+        document.body.style.position = '';
+        document.body.style.top = '';
+        document.body.style.left = '';
+        document.body.style.right = '';
+        document.body.style.width = '';
+        document.body.classList.remove('no-scroll');
+        
+        // Use requestAnimationFrame to ensure DOM has updated
+        requestAnimationFrame(() => {
+          window.scrollTo(0, scrollPosY);
+        });
+      }
+
+      // Toggle button
+      navToggle.addEventListener('click', function(e) {
+        e.stopPropagation();
+        if (menuIsOpen) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      // Close button
+      menuClose.addEventListener('click', function(e) {
+        e.stopPropagation();
+        closeMenu();
+      });
+
+      // Menu links — use event delegation on the overlay content
+      const menuContent = menuOverlay.querySelector('.menu-overlay__content');
+      menuContent.addEventListener('click', function(e) {
+        const link = e.target.closest('[data-menu-link]');
+        if (link) {
+          e.preventDefault();
+          e.stopPropagation();
+          const href = link.getAttribute('href');
+          closeMenu();
+          // Scroll after menu closes
+          setTimeout(() => {
+            if (href && href !== '#' && href.startsWith('#')) {
+              const target = document.querySelector(href);
+              if (target) {
+                const offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 80;
+                window.scrollTo({ top: offsetTop, behavior: 'smooth' });
+              }
+            } else if (href && href.startsWith('http')) {
+              window.open(href, '_blank');
+            }
+          }, 350); // Wait for menu animation
+        }
+      });
+
+      // Click on background to close
+      menuOverlay.addEventListener('click', function(e) {
+        if (e.target === menuOverlay || e.target.classList.contains('menu-overlay__bg')) {
+          closeMenu();
+        }
+      });
+
+      // Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && menuIsOpen) {
+          closeMenu();
+        }
+      });
+
+      /* ==================== FREQUENCY HORIZONTAL SCROLL ==================== */
+      const freqScroll = $id('freqScroll'), freqProgressFill = $id('freqProgressFill');
+      if (freqScroll) {
+        function updateFreqProgress() { 
+          var max = freqScroll.scrollWidth - freqScroll.clientWidth; 
+          var pct = max > 0 ? (freqScroll.scrollLeft / max) * 100 : 0; 
+          if (freqProgressFill) freqProgressFill.style.width = pct + '%'; 
+        }
+        freqScroll.addEventListener('scroll', updateFreqProgress, { passive: true }); 
+        updateFreqProgress();
+        var isDragging = false, dragStartX = 0, scrollStart = 0;
+        freqScroll.addEventListener('mousedown', e => { isDragging = true; dragStartX = e.pageX - freqScroll.offsetLeft; scrollStart = freqScroll.scrollLeft; freqScroll.classList.add('is-dragging'); });
+        document.addEventListener('mouseup', () => { if (isDragging) { isDragging = false; freqScroll.classList.remove('is-dragging'); } });
+        document.addEventListener('mousemove', e => { if (!isDragging) return; e.preventDefault(); var x = e.pageX - freqScroll.offsetLeft; var walk = (x - dragStartX) * 1.5; freqScroll.scrollLeft = scrollStart - walk; });
+      }
+
+      /* ==================== RITUAL — GSAP SCROLL PIN (SIMPLIFIED) ==================== */
+      if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+        gsap.registerPlugin(ScrollTrigger);
+        
+        const ritualSticky = $id('ritualSticky');
+        const steps = $all('.ritual-step');
+        const rc1 = $id('rc1'), rc2 = $id('rc2'), rc3 = $id('rc3');
+
+        if (ritualSticky && steps.length) {
+          // Pin the element directly — GSAP handles all spacing
+          ScrollTrigger.create({
+            trigger: ritualSticky,
+            start: 'top top',
+            end: '+=100vh',
+            pin: true,
+            scrub: 1,
+            onUpdate: function(self) {
+              var p = self.progress;
+              
+              // Animate steps
+              steps.forEach(function(step, i) {
+                var threshold = (i + 1) * (1 / (steps.length + 1));
+                step.classList.toggle('is-active', p >= threshold);
+              });
+              
+              // Animate circles
+              if (rc1) {
+                rc1.style.transform = 'translate(-50%, -50%) scale(' + (1 + p * 0.6) + ')';
+                rc1.style.opacity = String(0.3 + p * 0.4);
+                rc1.style.borderColor = 'rgba(212,132,106,' + (0.15 + p * 0.25) + ')';
+              }
+              if (rc2) {
+                rc2.style.transform = 'translate(-50%, -50%) rotate(' + (p * 200) + 'deg) scale(' + (1 + p * 0.4) + ')';
+              }
+              if (rc3) {
+                rc3.style.transform = 'translate(-50%, -50%) rotate(' + (-p * 120) + 'deg)';
+                rc3.style.borderColor = 'rgba(194,90,60,' + (0.4 + p * 0.5) + ')';
+              }
+            }
+          });
+        }
+      }
+
+      /* ==================== SCROLL REVEAL ==================== */
+      var revealObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) { 
+            entry.target.classList.add('visible'); 
+            revealObserver.unobserve(entry.target); 
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      
+      $all('.reveal, .reveal-left, .reveal-right, .vibe-card, .vibe__quote, .gallery__item').forEach(function(el) { 
+        revealObserver.observe(el); 
+      });
+
+      /* ==================== SMOOTH ANCHOR SCROLL (non-menu links) ==================== */
+      $all('a[href^="#"]:not([data-menu-link])').forEach(function(anchor) {
+        anchor.addEventListener('click', function(e) {
+          var href = this.getAttribute('href');
+          if (href === '#') { 
+            e.preventDefault(); 
+            window.scrollTo({ top: 0, behavior: 'smooth' }); 
+            return; 
+          }
+          var target = document.querySelector(href);
+          if (target) { 
+            e.preventDefault(); 
+            var offsetTop = target.getBoundingClientRect().top + window.pageYOffset - 80; 
+            window.scrollTo({ top: offsetTop, behavior: 'smooth' }); 
+          }
+        });
+      });
+
+      /* ==================== BACK TO TOP ==================== */
+      var backToTop = $id('backToTop');
+      if (backToTop) {
+        backToTop.addEventListener('click', function() { 
+          window.scrollTo({ top: 0, behavior: 'smooth' }); 
+        });
+      }
+
+      /* ==================== STAT COUNTER ==================== */
+      var statEl = $id('statOrigins'), counts = [23, 25, 26, 24, 23], cIdx = 0;
+      if (statEl) {
+        setInterval(function() { 
+          cIdx = (cIdx + 1) % counts.length; 
+          statEl.style.opacity = '0'; 
+          setTimeout(function() { 
+            statEl.textContent = counts[cIdx]; 
+            statEl.style.opacity = '1'; 
+          }, 200); 
+        }, 5000);
+      }
+
+      console.log('%c✨ KOFI — the taste of stillness', 'color:#C25A3C;font-size:15px;font-weight:bold;font-family:Georgia,serif;');
+      console.log('%c  engineered by Dw33pY · dw33py.netlify.app', 'color:#8B6F5E;font-size:11px;');
+    })();
+  </script>
+</body>
+</html>
